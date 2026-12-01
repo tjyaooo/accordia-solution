@@ -36,7 +36,7 @@ export function TaskTable({
               <td>
                 <span className={`badge ${task.priority}`}>{task.priority}</span>
               </td>
-              {showOwner && <td>{task.userId}</td>}
+              {showOwner && <td>{task.ownerName ?? 'Unknown user'}</td>}
               <td>{new Date(task.updatedAt).toLocaleDateString()}</td>
               {onDelete && (
                 <td className="actions">

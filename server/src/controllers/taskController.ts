@@ -11,7 +11,7 @@ export const listMine: RequestHandler = async (req, res, next) => {
 };
 export const listAll: RequestHandler = async (req, res, next) => {
   try {
-    res.json({ data: await taskService.list(taskQuerySchema.parse(req.query)) });
+    res.json({ data: await taskService.listAll(taskQuerySchema.parse(req.query)) });
   } catch (error) {
     next(error);
   }

@@ -9,6 +9,7 @@ export type Task = {
   status: TaskStatus;
   priority: TaskPriority;
   userId: string;
+  ownerName?: string;
   createdAt: string;
   updatedAt: string;
 };

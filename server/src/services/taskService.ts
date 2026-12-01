@@ -54,6 +54,27 @@ export async function list(query: TaskQuery, ownerId?: Types.ObjectId) {
     },
   };
 }
+export async function listAll(query: TaskQuery) {
+  const filter: Record<string, unknown> = {};
+  if (query.status) filter.status = query.status;
+  type AdminTask = Parameters<typeof taskView>[0] & { ownerName?: string };
+  const [tasks, total] = await Promise.all([
+    Task.aggregate<AdminTask>([
+      { $match: filter },
+      { $lookup: { from: 'users', localField: 'userId', foreignField: '_id', as: 'owner' } },
+      { $unwind: { path: '$owner', preserveNullAndEmptyArrays: true } },
+      { $project: { title: 1, description: 1, status: 1, priority: 1, userId: 1, createdAt: 1, updatedAt: 1, ownerName: '$owner.name' } },
+      { $sort: { createdAt: -1 } },
+      { $skip: (query.page - 1) * query.limit },
+      { $limit: query.limit },
+    ]),
+    Task.countDocuments(filter),
+  ]);
+  return {
+    tasks: tasks.map((task) => ({ ...taskView(task), ownerName: task.ownerName ?? 'Deleted user' })),
+    pagination: { page: query.page, limit: query.limit, total, totalPages: Math.ceil(total / query.limit) },
+  };
+}
 export async function create(userId: Types.ObjectId, input: TaskInput) {
   return taskView(await Task.create({ ...input, userId }));
 }
