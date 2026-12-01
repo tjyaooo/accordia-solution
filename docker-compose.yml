@@ -16,7 +16,8 @@ services:
     build: ./server
     restart: unless-stopped
     environment:
-      NODE_ENV: production
+      # Compose is a local HTTP environment; deployed HTTPS environments set production.
+      NODE_ENV: development
       SERVER_PORT: 4000
       MONGO_URI: mongodb://mongo:27017/task-management
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
