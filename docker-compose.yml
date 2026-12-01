@@ -7,7 +7,7 @@ services:
     volumes:
       - mongo_data:/data/db
     healthcheck:
-      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      test: ['CMD', 'mongosh', '--eval', "db.adminCommand('ping')"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -33,10 +33,9 @@ services:
   client:
     build: ./client
     ports:
-      - "${CLIENT_PORT:-5173}:80"
+      - '${CLIENT_PORT:-5173}:80'
     depends_on:
       - server
 
 volumes:
   mongo_data:
-

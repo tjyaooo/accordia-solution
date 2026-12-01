@@ -7,8 +7,7 @@ const schema = z.object({
   MONGO_URI: z.string().min(1),
   JWT_SECRET: z.string().min(16),
   JWT_EXPIRES_IN: z.string().default('1d'),
-  CLIENT_ORIGIN: z.string().url().default('http://localhost:5173')
+  CLIENT_ORIGIN: z.string().url().default('http://localhost:5173'),
 });
 
 export const env = schema.parse(process.env);
-

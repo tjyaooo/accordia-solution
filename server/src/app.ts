@@ -17,4 +17,3 @@ app.use('/api/tasks', taskRouter);
 app.use('/api/admin', adminRouter);
 app.use(notFound);
 app.use(errorHandler);
-

@@ -10,4 +10,3 @@ taskRouter.post('/', validate(taskInputSchema), controller.create);
 taskRouter.get('/:id', controller.getOne);
 taskRouter.put('/:id', validate(taskInputSchema), controller.update);
 taskRouter.delete('/:id', controller.remove);
-

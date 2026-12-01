@@ -37,14 +37,14 @@ The Vite development server proxies API requests to `http://localhost:4000`.
 
 ## Environment variables
 
-| Name | Purpose |
-| --- | --- |
-| `MONGO_URI` | MongoDB connection string |
-| `JWT_SECRET` | Long, private JWT signing secret |
-| `JWT_EXPIRES_IN` | JWT lifetime, e.g. `1d` |
-| `SERVER_PORT` / `CLIENT_PORT` | Local service ports |
-| `CLIENT_ORIGIN` | Allowed local browser origin |
-| `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Seed-admin account values |
+| Name                                          | Purpose                          |
+| --------------------------------------------- | -------------------------------- |
+| `MONGO_URI`                                   | MongoDB connection string        |
+| `JWT_SECRET`                                  | Long, private JWT signing secret |
+| `JWT_EXPIRES_IN`                              | JWT lifetime, e.g. `1d`          |
+| `SERVER_PORT` / `CLIENT_PORT`                 | Local service ports              |
+| `CLIENT_ORIGIN`                               | Allowed local browser origin     |
+| `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Seed-admin account values        |
 
 ## Demo administrator
 
@@ -54,15 +54,15 @@ For local development, load the environment variables and run `cd server && npm 
 
 All payloads are JSON. Success responses use `{ "data": ... }`; failures use `{ "error": { "message": ... } }`.
 
-| Method | Endpoint | Access |
-| --- | --- | --- |
-| POST | `/api/auth/register` | Public |
-| POST | `/api/auth/login` | Public |
-| POST | `/api/auth/logout` | Public |
-| GET | `/api/auth/me` | Authenticated |
-| GET / POST | `/api/tasks` | Authenticated owner |
-| GET / PUT / DELETE | `/api/tasks/:id` | Authenticated owner; admin may read |
-| GET | `/api/admin/tasks` | Admin only |
+| Method             | Endpoint             | Access                              |
+| ------------------ | -------------------- | ----------------------------------- |
+| POST               | `/api/auth/register` | Public                              |
+| POST               | `/api/auth/login`    | Public                              |
+| POST               | `/api/auth/logout`   | Public                              |
+| GET                | `/api/auth/me`       | Authenticated                       |
+| GET / POST         | `/api/tasks`         | Authenticated owner                 |
+| GET / PUT / DELETE | `/api/tasks/:id`     | Authenticated owner; admin may read |
+| GET                | `/api/admin/tasks`   | Admin only                          |
 
 `GET /api/tasks` and `GET /api/admin/tasks` accept optional `status`, `page`, and `limit` query parameters. Valid status values are `pending`, `in_progress`, and `completed`; priority values are `low`, `medium`, and `high`.
 
@@ -75,6 +75,18 @@ npm test
 ```
 
 The tests start their own in-memory MongoDB and cover registration, invalid credentials, private endpoint protection, task CRUD, task filtering, cross-user access denial, and admin-only access.
+
+## Formatting
+
+Install the root development dependencies once, then run Prettier across the repository:
+
+```sh
+npm install
+npm run format
+```
+
+Use `npm run format:check` to verify formatting without changing files. In VS Code, formatting
+runs on save when the Prettier extension is installed.
 
 ## Security decisions and assumptions
 

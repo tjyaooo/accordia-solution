@@ -8,4 +8,3 @@ authRouter.post('/register', validate(registerSchema), controller.register);
 authRouter.post('/login', validate(loginSchema), controller.login);
 authRouter.post('/logout', controller.logout);
 authRouter.get('/me', requireAuth, controller.me);
-

@@ -7,4 +7,3 @@ export function ProtectedRoute({ adminOnly = false }: { adminOnly?: boolean }) {
   if (adminOnly && user.role !== 'admin') return <Navigate to="/tasks" replace />;
   return <Outlet />;
 }
-
