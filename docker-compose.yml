@@ -33,7 +33,7 @@ services:
   client:
     build: ./client
     ports:
-      - '${CLIENT_PORT:-5173}:80'
+      - '${CLIENT_PORT:-3000}:80'
     depends_on:
       - server
 

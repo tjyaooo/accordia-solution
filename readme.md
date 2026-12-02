@@ -19,7 +19,7 @@ For Docker: Docker Desktop with Compose. For local development: Node.js 22+, npm
 
 1. Copy `.env.example` to `.env` and replace `JWT_SECRET` with a long random value.
 2. Run `docker compose up --build`.
-3. Open `http://localhost:5173`.
+3. Open `http://localhost:3000`.
 
 MongoDB data is persisted in the `mongo_data` named volume. The frontend container proxies `/api` requests to the backend, so browser requests remain same-origin.
 Compose deliberately runs the server in development mode because it is served over local HTTP; a deployed HTTPS environment should set `NODE_ENV=production` to enable secure cookies.
